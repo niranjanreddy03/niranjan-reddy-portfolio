@@ -45,10 +45,9 @@ export const credentials = [
 ];
 
 export const experiences = [
-  { title: "Commonwealth Bank Cybersecurity Job Simulation", type: "Simulation", detail: "Analyst workflows and communicating cyber risk in a business context." },
+  { title: "L1 Cloud Engineer Trainee", type: "Dec–Present", detail: "Learning how to monitor cloud services and troubleshoot common support issues." },
+  { title: "Operations Intern", type: "Jul–Sep", detail: "Supported daily operations by tracking tasks and following up with the team on open items." },
   { title: "TryHackMe & security labs", type: "Ongoing practice", detail: "Defensive security, Linux, and network investigation exercises." },
-  { title: "AWS cloud security", type: "Current focus", detail: "Identity, networking, monitoring, and secure configuration." },
-  { title: "NSS Summer Camp", type: "Community", detail: "Communication, coordination, and leadership through community work." },
 ];
 
 export const journeySteps = [
