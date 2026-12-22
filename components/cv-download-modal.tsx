@@ -4,20 +4,26 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowDownToLine, X } from "lucide-react";
 import { CvDownloadLink } from "@/components/cv-download-link";
 
-const dismissedKey = "niranjan-cv-prompt-dismissed";
+const seenKey = "niranjan-cv-prompt-dismissed";
 
 export function CvDownloadModal() {
   const [isOpen, setIsOpen] = useState(false);
 
   const closeModal = useCallback(() => {
-    window.sessionStorage.setItem(dismissedKey, "true");
     setIsOpen(false);
   }, []);
 
   useEffect(() => {
-    if (window.sessionStorage.getItem(dismissedKey)) return;
-
-    const timer = window.setTimeout(() => setIsOpen(true), 700);
+    const timer = window.setTimeout(() => {
+      try {
+        if (window.sessionStorage.getItem(seenKey)) return;
+        window.sessionStorage.setItem(seenKey, "true");
+      } catch {
+        // The regular CV link remains available when storage is blocked.
+        return;
+      }
+      setIsOpen(true);
+    }, 700);
     return () => window.clearTimeout(timer);
   }, []);
 
