@@ -4,6 +4,7 @@ import { ArrowDownToLine, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PortfolioFrame } from "@/components/portfolio-frame";
 import { PortfolioHashRedirect } from "@/components/portfolio-hash-redirect";
 import { CvDownloadLink } from "@/components/cv-download-link";
+import { experiences } from "@/lib/portfolio-content";
 
 const destinations = [
   { number: "01", title: "About", detail: "The person behind the work", href: "/about" },
@@ -69,6 +70,24 @@ export default function Home() {
             <Link href="/skills">02 <b>Cloud security</b></Link>
             <Link href="/projects">03 <b>Defensive tooling</b></Link>
           </div>
+        </div>
+      </section>
+
+      <section className="portfolio-home-experience portfolio-section" aria-labelledby="experience-title">
+        <div className="portfolio-shell">
+          <h2 id="experience-title">Experience</h2>
+          <div className="portfolio-simple-list">
+            {experiences.slice(0, 2).map((item, index) => (
+              <article className="portfolio-list-row portfolio-experience-row" key={item.title}>
+                <span className="portfolio-list-index" aria-hidden="true">0{index + 1}</span>
+                <strong>{item.title}</strong>
+                <span>{item.type}<br /><small>{item.detail}</small></span>
+              </article>
+            ))}
+          </div>
+          <Link className="portfolio-secondary-link" href="/experience">
+            View all experience <ArrowRight size={17} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

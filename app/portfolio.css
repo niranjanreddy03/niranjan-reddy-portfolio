@@ -114,7 +114,9 @@
 
 /* Home directory */
 .portfolio-home-directory { background: #f7f8fa; }
+.portfolio-home-experience h2,
 .portfolio-home-directory h2 { margin: 0 0 50px; font-size: clamp(43px, 5.5vw, 75px); font-weight: 600; letter-spacing: -.074em; }
+.portfolio-home-experience .portfolio-secondary-link { margin-top: 28px; }
 .portfolio-directory-list { border-top: 1px solid var(--ink); }
 .portfolio-directory-list a { display: grid; grid-template-columns: 70px 1fr minmax(170px, .5fr) 25px; gap: 20px; align-items: center; padding: 24px 4px 24px 0; border-bottom: 1px solid var(--line); color: var(--ink); transition: background .2s, padding .2s; }
 .portfolio-directory-list a:hover { padding-left: 10px; background: #edf1ff; }
