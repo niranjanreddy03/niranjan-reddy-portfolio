@@ -1,24 +1,17 @@
 import Link from "next/link";
-import { Fragment } from "react";
-import { ArrowDownToLine, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 
 import { PortfolioFrame } from "@/components/portfolio-frame";
 import { PortfolioHashRedirect } from "@/components/portfolio-hash-redirect";
 import { CvDownloadLink } from "@/components/cv-download-link";
 import styles from "./home.module.css";
-import { experiences } from "@/lib/portfolio-content";
+import { experiences, projects } from "@/lib/portfolio-content";
 
 const destinations = [
   { number: "01", title: "About", detail: "The person behind the work", href: "/about" },
   { number: "02", title: "Projects", detail: "Security tools and simulations", href: "/projects" },
   { number: "03", title: "Skills", detail: "Cloud operations and security assessment", href: "/skills" },
   { number: "04", title: "Journey", detail: "How I got here", href: "/journey" },
-];
-
-const focusAreas = [
-  { id: "cloud", label: "Cloud", title: "Cloud operations", detail: "At Globusphere, I’m learning how to check service health and trace support issues.", href: "/experience", action: "See my experience" },
-  { id: "labs", label: "Labs", title: "Security investigations", detail: "In TryHackMe labs, I follow alerts through logs and packet captures to piece together what happened.", href: "/skills", action: "Explore my skills" },
-  { id: "builds", label: "Builds", title: "Defensive tooling", detail: "I built TheVaultSentry to flag exposed credentials in source code and help prioritize them for review.", href: "/projects", action: "See my projects" },
 ];
 
 export default function Home() {
@@ -38,24 +31,27 @@ export default function Home() {
                 <Link className="portfolio-secondary-link" href="/about">About me <ArrowRight size={17} /></Link>
               </div>
             </div>
-            <fieldset className={styles.console}>
-              <legend className="sr-only">Choose a focus area</legend>
-              <div className={styles.caption}>Explore my focus areas</div>
-              <div className={styles.scope} aria-hidden="true">
-                <div className={styles.dial}><div className={styles.sweep} /></div>
+            <section className={styles.index} aria-labelledby="home-projects">
+              <div className={styles.indexHeading}>
+                <h2 id="home-projects">Selected projects</h2>
+                <Link href="/projects" aria-label="View all projects">View all <ArrowUpRight size={16} /></Link>
               </div>
-              {focusAreas.map((area, index) => (
-                <Fragment key={area.id}>
-                  <input className="sr-only" type="radio" name="home-focus" id={area.id} defaultChecked={index === 0} aria-controls={area.id + "-panel"} />
-                  <label className={styles.marker} htmlFor={area.id} data-area={area.id}>{area.label}</label>
-                  <div className={styles.readout} id={area.id + "-panel"}>
-                    <h2>{area.title}</h2>
-                    <p>{area.detail}</p>
-                    <Link href={area.href}>{area.action} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              {projects.map((project, index) => (
+                <details className={styles.project} key={project.title} name="home-projects" open={index === 0}>
+                  <summary>
+                    <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    {project.title}
+                    <Plus className={styles.toggle} size={18} aria-hidden="true" />
+                  </summary>
+                  <div className={styles.preview}>
+                    <p>{project.description}</p>
+                    <ul aria-label="Project skills">
+                      {project.stack.map((skill) => <li key={skill}>{skill}</li>)}
+                    </ul>
                   </div>
-                </Fragment>
+                </details>
               ))}
-            </fieldset>
+            </section>
           </div>
         </div>
       </section>
