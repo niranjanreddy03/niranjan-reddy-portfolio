@@ -150,14 +150,34 @@
 .portfolio-skills { background: #fff; color: var(--ink); }
 .portfolio-skills .portfolio-section-label { color: var(--ink); }
 .portfolio-skills .portfolio-section-heading p { color: var(--muted); }
-.portfolio-capabilities { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-.portfolio-capability { min-height: 310px; padding: 26px 31px 31px; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
-.portfolio-capability:first-child { padding-left: 0; }
-.portfolio-capability:last-child { border-right: 0; }
-.portfolio-capability > span { color: var(--blue); font: 700 12px/1 monospace; }
-.portfolio-capability h3 { margin: 70px 0 14px; color: var(--ink); font-size: clamp(31px, 3vw, 43px); font-weight: 600; letter-spacing: -.06em; }
-.portfolio-capability p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-.portfolio-capability small { margin-top: auto; padding-top: 25px; color: var(--blue); font-size: 11px; font-weight: 600; }
+.portfolio-capabilities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 20px;
+}
+.portfolio-capability {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  background: var(--surface);
+}
+.portfolio-capability h2 { margin: 0; font-size: 25px; line-height: 1.15; letter-spacing: -.045em; }
+.portfolio-capability > p { margin: 8px 0 20px; font-size: 13px; color: var(--muted); }
+.portfolio-skill-tree { margin-left: 4px; border-left: 1px solid var(--line); }
+.portfolio-skill-tree details { position: relative; margin-left: 16px; }
+.portfolio-skill-tree details::before {
+  content: ""; position: absolute; left: -17px; top: 22px; width: 13px;
+  border-top: 1px solid var(--line);
+}
+.portfolio-skill-tree summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 44px; padding: 6px; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.portfolio-skill-tree summary::-webkit-details-marker { display: none; }
+.portfolio-skill-tree summary:focus-visible { outline: 2px solid var(--blue); }
+.portfolio-skill-tree summary:hover, .portfolio-skill-tree details[open] summary { color: var(--blue); }
+.portfolio-skill-tree details[open] svg { transform: rotate(180deg); }
+.portfolio-skill-tree details p { margin: 0; padding: 0 6px 14px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
 /* Credentials and experience */
 .portfolio-proof { background: #fff; }
@@ -243,10 +263,6 @@ a.portfolio-list-row:hover { background: #f1f4ff; padding-left: 10px; }
   .portfolio-about-content { display: block; }
   .portfolio-about-lead { font-size: 27px; }
   .portfolio-about-content > div { margin-top: 26px; }
-  .portfolio-capabilities { grid-template-columns: 1fr; }
-  .portfolio-capability, .portfolio-capability:first-child { min-height: 240px; padding: 23px 0; border-right: 0; border-bottom: 1px solid var(--line); }
-  .portfolio-capability:last-child { border-bottom: 0; }
-  .portfolio-capability h3 { margin-top: 35px; }
   .portfolio-list-row { grid-template-columns: 37px 1fr 25px; gap: 12px; }
   .portfolio-list-row > span:nth-child(3) { grid-column: 2; grid-row: 2; }
   .portfolio-list-row > svg, .portfolio-row-mark { grid-column: 3; grid-row: 1; }

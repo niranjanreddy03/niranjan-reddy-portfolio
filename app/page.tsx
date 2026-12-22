@@ -7,8 +7,8 @@ import { CvDownloadLink } from "@/components/cv-download-link";
 
 const destinations = [
   { number: "01", title: "About", detail: "The person behind the work", href: "/about" },
-  { number: "02", title: "Projects", detail: "Selected security work", href: "/projects" },
-  { number: "03", title: "Capabilities", detail: "What I work on", href: "/skills" },
+  { number: "02", title: "Projects", detail: "Security tools and simulations", href: "/projects" },
+  { number: "03", title: "Skills", detail: "Cloud operations and security assessment", href: "/skills" },
   { number: "04", title: "Journey", detail: "How I got here", href: "/journey" },
 ];
 
@@ -49,7 +49,7 @@ export default function Home() {
               <p className="portfolio-role">Blue Team <span>/</span> Cloud Security</p>
               <p className="portfolio-intro">I investigate security problems, build practical tools, and keep learning how to defend systems well.</p>
               <div className="portfolio-hero-actions">
-                <Link className="portfolio-primary-link" href="/projects">View selected work <ArrowUpRight size={19} /></Link>
+                <Link className="portfolio-primary-link" href="/projects">View projects <ArrowUpRight size={19} /></Link>
                 <Link className="portfolio-secondary-link" href="/about">About me <ArrowRight size={17} /></Link>
                 <CvDownloadLink
                   className="portfolio-cv-link"

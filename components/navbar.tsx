@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 const items = [
   { href: "/about", label: "About" },
-  { href: "/projects", label: "Work" },
+  { href: "/projects", label: "Projects" },
   { href: "/skills", label: "Skills" },
   { href: "/credentials", label: "Credentials" },
   { href: "/experience", label: "Experience" },

@@ -11,7 +11,7 @@ export default function ProjectsPage() {
     <PortfolioFrame>
       <section className="portfolio-projects portfolio-section portfolio-inner-page">
         <div className="portfolio-shell">
-          <PortfolioPageHeading index="02 / 06" label="Selected work" title="Projects." description="Small, focused builds and simulations that put defensive security concepts to work." />
+          <PortfolioPageHeading index="02 / 06" label="My work" title="Projects." description="Security tools, cloud infrastructure projects, and incident investigation labs." />
           <ProjectShowcase projects={projects} />
         </div>
       </section>

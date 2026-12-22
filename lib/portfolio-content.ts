@@ -30,12 +30,66 @@ export const projects = [
 ];
 
 export const capabilities = [
-  { number: "01", title: "Investigate", detail: "SOC workflows, SIEM basics, log analysis, alert triage, and incident notes.", tools: "Splunk basics · Wireshark · TryHackMe" },
-  { number: "02", title: "Secure", detail: "Identity, configuration, monitoring, and networking fundamentals in AWS.", tools: "AWS IAM · Cloud monitoring · Networking" },
-  { number: "03", title: "Build", detail: "Small security projects that turn a concept into something testable and useful.", tools: "Linux · Nmap · Burp Suite · GitHub" },
+  {
+    title: "Cloud operations",
+    basis: "L1 Cloud Engineer Trainee",
+    skills: [
+      { name: "Service monitoring", example: "Compare a service alert with recent logs to narrow down when the issue began." },
+      { name: "AWS access review", example: "Read an IAM policy and check whether its permissions fit the task." },
+      { name: "Linux troubleshooting", example: "Check service status, disk space, and logs when an application stops responding." },
+    ],
+  },
+  {
+    title: "Network security",
+    basis: "CompTIA Security+ · CNSP",
+    skills: [
+      { name: "Packet analysis", example: "Follow a DNS request and its response in Wireshark to investigate a connectivity problem." },
+      { name: "Network segmentation", example: "Trace which services need to communicate across a network boundary." },
+      { name: "Firewall rule review", example: "Compare a rule’s source, destination, and port with the access a service needs." },
+    ],
+  },
+  {
+    title: "Vulnerability assessment",
+    basis: "CompTIA PenTest+ · CNVP",
+    skills: [
+      { name: "Assessment scoping", example: "Define the systems, permissions, and limits of a lab assessment before testing." },
+      { name: "Finding prioritization", example: "Review a finding alongside the affected asset’s exposure and business impact." },
+      { name: "Remediation reporting", example: "Document the evidence, proposed fix, and checks needed to confirm resolution." },
+    ],
+  },
+  {
+    title: "Security operations",
+    basis: "CompTIA Security+ · TryHackMe labs",
+    skills: [
+      { name: "Log correlation", example: "Compare timestamps and account names across authentication and application logs." },
+      { name: "Alert triage", example: "Use surrounding events to decide whether a lab alert needs further investigation." },
+      { name: "Incident handoff", example: "Summarize what happened, what the evidence shows, and what still needs investigation." },
+    ],
+  },
+  {
+    title: "Digital forensics",
+    basis: "Digital Forensics Investigator",
+    skills: [
+      { name: "Evidence handling", example: "Record where a file came from and verify that the analysis copy matches the original." },
+      { name: "Timeline analysis", example: "Order file and log timestamps to reconstruct the sequence of events." },
+      { name: "Investigation notes", example: "Link each conclusion to a specific artifact and flag gaps in the evidence." },
+    ],
+  },
+  {
+    title: "Python scripting",
+    basis: "Python Programming",
+    skills: [
+      { name: "Log parsing", example: "Extract timestamps and event types from a log file for review." },
+      { name: "Data summarization", example: "Group repeated events and count occurrences to spot patterns." },
+      { name: "Report automation", example: "Write filtered results to a CSV file so another analyst can review them." },
+    ],
+  },
 ];
 
 export const credentials = [
+  { title: "CompTIA PenTest+", issuer: "CompTIA", href: "https://cp.certmetrics.com/CompTIA/en/public/verify/credential/37b02fce17284eaa8479ba5fa3c356c2", label: "Verify credential" },
+  { title: "CompTIA Network Security Professional – CNSP Stackable Certification", issuer: "CompTIA", href: "https://www.credly.com/badges/fe215130-39a9-42b9-84b5-9a299ae4ac3b/public_url", label: "Verify credential" },
+  { title: "CompTIA Network Vulnerability Assessment Professional – CNVP Stackable Certification", issuer: "CompTIA", href: "https://www.credly.com/badges/e395ca36-47d6-47a2-aae7-1928529d6632/public_url", label: "Verify credential" },
   { title: "CompTIA CSAP", issuer: "CompTIA", href: "https://www.credly.com/badges/081f96b5-67c6-412a-ba79-50eb0b423be7/public_url", label: "Verify credential" },
   { title: "CompTIA Cysa+", issuer: "CompTIA", href: "https://cp.certmetrics.com/CompTIA/en/public/verify/credential/f0f44036a7da49f4853e84830e8e0739", label: "Verify credential" },
   { title: "CompTIA Security+", issuer: "CompTIA", href: "https://cp.certmetrics.com/CompTIA/en/public/verify/credential/dcf14d550c744348aaa30a55a64c9816", label: "Verify credential" },
