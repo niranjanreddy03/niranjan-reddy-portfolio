@@ -99,8 +99,8 @@ export const credentials = [
 ];
 
 export const experiences = [
-  { title: "L1 Cloud Engineer Trainee", type: "Dec–Present", detail: "Learning how to monitor cloud services and troubleshoot common support issues." },
-  { title: "Operations Intern", type: "Jul–Sep", detail: "Supported daily operations by tracking tasks and following up with the team on open items." },
+  { title: "L1 Cloud Engineer Trainee", company: "Globusphere", type: "Dec–Present", detail: "Learning how to monitor cloud services and troubleshoot common support issues." },
+  { title: "Operations Intern", company: "Springworks", type: "Jul–Sep", detail: "Supported daily operations by tracking tasks and following up with the team on open items." },
   { title: "TryHackMe & security labs", type: "Ongoing practice", detail: "Defensive security, Linux, and network investigation exercises." },
 ];
 

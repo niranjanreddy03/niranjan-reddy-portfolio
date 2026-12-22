@@ -15,7 +15,10 @@ export default function ExperiencePage() {
             {experiences.map((item, index) => (
               <article key={item.title} className="portfolio-list-row portfolio-experience-row">
                 <span className="portfolio-list-index">0{index + 1}</span>
-                <strong>{item.title}</strong>
+                <strong>
+                  {item.title}
+                  {item.company && <span className="portfolio-experience-company">{item.company}</span>}
+                </strong>
                 <span>{item.type}<br /><small>{item.detail}</small></span>
                 <span className="portfolio-row-mark">↗</span>
               </article>
