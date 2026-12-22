@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowDownToLine, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { Fragment } from "react";
+import styles from "./home.module.css";
+import { ArrowDownToLine, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { PortfolioFrame } from "@/components/portfolio-frame";
 import { PortfolioHashRedirect } from "@/components/portfolio-hash-redirect";
 import { CvDownloadLink } from "@/components/cv-download-link";
-import styles from "./home.module.css";
-import { experiences, projects } from "@/lib/portfolio-content";
+import { experiences } from "@/lib/portfolio-content";
 
 const destinations = [
   { number: "01", title: "About", detail: "The person behind the work", href: "/about" },
@@ -14,44 +15,69 @@ const destinations = [
   { number: "04", title: "Journey", detail: "How I got here", href: "/journey" },
 ];
 
+const signals = [
+  { label: "Cloud", title: "Cloud operations at Globusphere", href: "/experience" },
+  { label: "Labs", title: "Inside my security labs", href: "/skills" },
+  { label: "Builds", title: "Explore my security projects", href: "/projects" },
+];
+
 export default function Home() {
   return (
     <PortfolioFrame>
       <PortfolioHashRedirect />
       <section className="portfolio-hero" aria-labelledby="hero-title">
         <div className="portfolio-shell">
-          <div className={styles.hero}>
-            <div className={styles.intro}>
-              <p className={styles.location}>Cybersecurity portfolio · India</p>
-              <h1 id="hero-title">Niranjan<br /><span>Reddy.</span></h1>
-              <p className={styles.bio}>I’m an L1 cloud engineer trainee and cybersecurity student. I investigate alerts, troubleshoot cloud services, and build tools for defenders.</p>
+          <div className="portfolio-hero-meta">
+            <span>CYBERSECURITY PORTFOLIO / 2026</span>
+          </div>
+          <div className="portfolio-hero-title-row">
+            <h1 id="hero-title">Niranjan<br /><span>Reddy.</span></h1>
+            <fieldset className={`portfolio-radar ${styles.radar}`}>
+              <legend className="sr-only">Explore my work by focus area</legend>
+              <div className={styles.heading}>Explore my work</div>
+              <div className="portfolio-radar-field" aria-hidden="true">
+                <div className="portfolio-radar-sweep" />
+                <span className="portfolio-radar-ring portfolio-radar-ring-one" />
+                <span className="portfolio-radar-ring portfolio-radar-ring-two" />
+                <span className="portfolio-radar-axis portfolio-radar-axis-x" />
+                <span className="portfolio-radar-axis portfolio-radar-axis-y" />
+                <span className="portfolio-radar-center" />
+                <span className="portfolio-radar-point portfolio-radar-point-one" />
+                <span className="portfolio-radar-point portfolio-radar-point-two" />
+                <span className="portfolio-radar-point portfolio-radar-point-three" />
+              </div>
+              {signals.map((signal, index) => (
+                <Fragment key={signal.label}>
+                  <input className="sr-only" type="radio" name="focus-signal" id={`signal-${index}`} defaultChecked={index === 0} />
+                  <label className={styles.choice} htmlFor={`signal-${index}`}>{signal.label}</label>
+                  <Link className={styles.destination} href={signal.href}>{signal.title}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+                </Fragment>
+              ))}
+            </fieldset>
+          </div>
+          <div className="portfolio-hero-content">
+            <div>
+              <p className="portfolio-role">L1 Cloud Engineer Trainee <span>/</span> Blue Team</p>
+              <p className="portfolio-intro">I troubleshoot cloud services, follow alerts through logs, and build tools for defenders.</p>
               <div className="portfolio-hero-actions">
                 <Link className="portfolio-primary-link" href="/projects">View projects <ArrowUpRight size={19} /></Link>
-                <CvDownloadLink className="portfolio-cv-link">Download my CV <ArrowDownToLine size={17} /></CvDownloadLink>
                 <Link className="portfolio-secondary-link" href="/about">About me <ArrowRight size={17} /></Link>
+                <CvDownloadLink
+                  className="portfolio-cv-link"
+                >
+                  Download my CV <ArrowDownToLine size={17} />
+                </CvDownloadLink>
               </div>
             </div>
-            <section className={styles.index} aria-labelledby="home-projects">
-              <div className={styles.indexHeading}>
-                <h2 id="home-projects">Selected projects</h2>
-                <Link href="/projects" aria-label="View all projects">View all <ArrowUpRight size={16} /></Link>
-              </div>
-              {projects.map((project, index) => (
-                <details className={styles.project} key={project.title} name="home-projects" open={index === 0}>
-                  <summary>
-                    <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                    {project.title}
-                    <Plus className={styles.toggle} size={18} aria-hidden="true" />
-                  </summary>
-                  <div className={styles.preview}>
-                    <p>{project.description}</p>
-                    <ul aria-label="Project skills">
-                      {project.stack.map((skill) => <li key={skill}>{skill}</li>)}
-                    </ul>
-                  </div>
-                </details>
-              ))}
-            </section>
+            <div className="portfolio-hero-aside">
+              <span>BASED IN INDIA</span>
+              <p>I’m training at Globusphere and studying cybersecurity at Lovely Professional University.</p>
+            </div>
+          </div>
+          <div className="portfolio-hero-strip" aria-label="Areas of focus">
+            <Link href="/skills">01 <b>Threat detection</b></Link>
+            <Link href="/skills">02 <b>Cloud security</b></Link>
+            <Link href="/projects">03 <b>Defensive tooling</b></Link>
           </div>
         </div>
       </section>

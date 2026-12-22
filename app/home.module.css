@@ -1,73 +1,67 @@
-.hero {
+.radar {
+  position: relative;
+  min-width: 0;
+  margin: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(30px, 7vw, 96px);
-  padding: clamp(40px, 7vw, 96px) 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
 }
-.intro { min-width: 0; }
-.location {
-  margin: 0 0 28px;
-  color: var(--blue);
-  font: 600 12px/1.5 monospace;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.bio {
-  max-width: 45ch;
-  margin: 30px 0 0;
+.heading, .radar :global(.portfolio-radar-field), .destination { grid-column: 1 / -1; }
+.heading {
+  margin-bottom: 12px;
   color: var(--muted);
-  font-size: clamp(16px, 1.55vw, 21px);
-  line-height: 1.55;
+  font: 700 11px/1.4 monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
 }
-.index {
-  border-block: 2px solid var(--ink);
-  background: var(--surface);
+.choice {
+  grid-row: 3;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
 }
-.indexHeading {
+.radar input:checked + .choice { color: var(--blue); border-color: currentColor; }
+.radar input:focus-visible + .choice { outline: 2px solid var(--blue); outline-offset: -3px; }
+.destination {
+  grid-row: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 20px 0;
-}
-.indexHeading h2 { margin: 0; color: var(--ink); font-size: clamp(22px, 2vw, 30px); letter-spacing: -.05em; }
-.indexHeading a { display: inline-flex; align-items: center; gap: 4px; padding-block: 10px; color: var(--blue); font-size: 13px; font-weight: 600; }
-.indexHeading a:hover { text-decoration: underline; }
-.project {
-  border-top: 1px solid var(--line);
-  border-inline-start: 3px solid transparent;
-}
-.project[open] {
-  border-inline-start-color: var(--blue);
-  background: color-mix(in srgb, var(--blue) 7%, var(--surface));
-}
-.project summary {
-  display: grid;
-  grid-template-columns: 2ch 1fr auto;
-  align-items: baseline;
-  gap: 12px;
-  padding: 19px 16px;
+  gap: 8px;
+  visibility: hidden;
+  padding: 12px 3px 1px;
+  font-size: 13px;
   color: var(--ink);
-  cursor: pointer;
-  font: 600 clamp(17px, 1.5vw, 22px)/1.25 "Space Grotesk", sans-serif;
-  letter-spacing: -.035em;
 }
-.project summary::-webkit-details-marker { display: none; }
-.project summary:hover, .project[open] summary { color: var(--blue); }
-.project summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -3px; }
-.number { font: 500 11px/1 monospace; letter-spacing: 0; color: var(--muted); }
-.toggle { align-self: center; transition: transform .18s ease; }
-.project[open] .toggle { transform: rotate(45deg); }
-.preview { padding: 0 18px 20px clamp(20px, 4vw, 52px); }
-.preview p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
-.preview ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
-.preview li { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 3px 8px; font-size: 12px; }
+.radar input:checked + .choice + .destination { visibility: visible; }
+.destination:hover { color: var(--blue); }
+.radar :global(.portfolio-radar-point) { opacity: .3; animation: none; }
+.radar:has(input:nth-of-type(1):checked) :global(.portfolio-radar-point-one),
+.radar:has(input:nth-of-type(2):checked) :global(.portfolio-radar-point-two),
+.radar:has(input:nth-of-type(3):checked) :global(.portfolio-radar-point-three) {
+  opacity: 1;
+  outline: 1px solid var(--blue);
+  outline-offset: 5px;
+}
 @media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; gap: 36px; }
-  .location { margin-bottom: 20px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .toggle { transition: none; }
+  .radar:global(.portfolio-radar) {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 32px;
+    padding: 16px;
+    grid-template-columns: 1fr repeat(3, minmax(0, .7fr));
+    column-gap: 6px;
+  }
+  .radar :global(.portfolio-radar-field) { grid-column: 1; grid-row: 1 / 4; align-self: center; }
+  .heading, .destination { grid-column: 2 / -1; }
+  .heading { grid-row: 1; margin: 0; }
+  .choice { grid-row: 2; }
+  .destination { grid-row: 3; }
 }
